@@ -1,0 +1,14 @@
+[Unit]
+Description=PDF Studio
+After=network-online.target
+
+[Service]
+# Pas gebruiker en paden aan
+User=GEBRUIKER
+WorkingDirectory=/home/GEBRUIKER
+Environment=GRADIO_TEMP_DIR=/home/GEBRUIKER/.gradio-tmp
+ExecStart=/home/GEBRUIKER/miniconda3/envs/chatterbox/bin/python /home/GEBRUIKER/pdf-studio.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
